@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Problems: Third Party Vs. Ex</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #e63946;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #457b9d;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .image-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .gallery-img {
+            width: 200px;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            transition: all 2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-img:hover {
+            filter: hue-rotate(90deg) saturate(1.5);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(230, 57, 70, 0.7);
+        }
+        
+        .questions-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .question-row {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background-color 0.3s;
+        }
+        
+        .question-row:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .question-cell {
+            padding: 15px;
+            vertical-align: top;
+        }
+        
+        .red-flag {
+            display: inline-block;
+            background-color: #e63946;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .red-flag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(230, 57, 70, 0.7);
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .question-text:hover {
+            color: #e63946;
+        }
+        
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .choice {
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .choice-a {
+            background-color: #f1faee;
+            border-left: 4px solid #a8dadc;
+        }
+        
+        .choice-b {
+            background-color: #e9f5f5;
+            border-left: 4px solid #457b9d;
+        }
+        
+        .choice:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .answer {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-style: italic;
+            color: #555;
+            display: none;
+        }
+        
+        .answer.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #1d3557;
+            transform: scale(1.05);
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+            background-color: #ccc;
+        }
+        
+        .voice-indicator.male {
+            background-color: #457b9d;
+        }
+        
+        .voice-indicator.female {
+            background-color: #e63946;
+        }
+        
+        .voice-indicator.active {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .gallery-img {
+                width: 150px;
+                height: 100px;
+            }
+            
+            .question-cell {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Math Problems: Third Party Vs. Ex</h1>
+        <p class="subtitle">Pindutin ang mga salita para marinig ang Tagalog na boses</p>
+    </header>
+    
+    <div class="container">
+        <div class="image-gallery">
+            <img src="https://picsum.photos/seed/relationship1/200/150.jpg" alt="Relationship Image 1" class="gallery-img">
+            <img src="https://picsum.photos/seed/relationship2/200/150.jpg" alt="Relationship Image 2" class="gallery-img">
+            <img src="https://picsum.photos/seed/relationship3/200/150.jpg" alt="Relationship Image 3" class="gallery-img">
+        </div>
+        
+        <table class="questions-table">
+            <tbody id="questions-container">
+                <!-- Questions will be dynamically added here -->
+            </tbody>
+        </table>
+        
+        <div class="controls">
+            <button class="btn" id="male-voice-btn">Lalaking Boses</button>
+            <button class="btn" id="female-voice-btn">Babae na Boses</button>
+            <button class="btn" id="toggle-answers-btn">Ipakita/Maitago ang Mga Sagot</button>
+        </div>
+    </div>
+
+    <script>
+        // Questions data
+        const questions = [
+            {
+                question: "Nabisto kong may iba nayan.",
+                choices: [
+                    { text: "More than friends pa ba?", answer: "Hindi na!" },
+                    { text: "Hindi na!", answer: "Dahil my iba na sya hanap ka na ng iba." }
+                ]
+            },
+            {
+                question: "Marami syang boyfriend kasi ex may third party.",
+                choices: [
+                    { text: "Mapaaway ka nyan.", answer: "Let go mo mga yun." },
+                    { text: "Let go mo mga yun.", answer: "Damihin mo mga jowa mo. Basta single safe walang sabit." }
+                ]
+            },
+            {
+                question: "Ayaw nya na kasi may iba yan at sila na.",
+                choices: [
+                    { text: "Di makamove on sa sakit.", answer: "Move on walang sakit." },
+                    { text: "Move on walang sakit.", answer: "Bahala sila mag-away ng kabit nya. Sya nagtapos break ko sya. Break sya kahit kanino. May mas better pa naman kay ex. At sila yun. Yung mga jowas ko." }
+                ]
+            },
+            {
+                question: "Kinausap ka ni ex mo at mahal ka pa rin nya. Kahit may iba na sya.",
+                choices: [
+                    { text: "Wag patayin feelings ni ex.", answer: "Patayin na feelings ni ex." },
+                    { text: "Patayin na feelings ni ex.", answer: "Magdusa sya kapag sya nag-isnob nya damihin ko na jowas ko. Sya tanga hindi ko sya mahal magselos sya." }
+                ]
+            },
+            {
+                question: "Iniistalk pa rin kahit may iba.",
+                choices: [
+                    { text: "Kawawa ka hanggang dulo niyan.", answer: "May iba nayan. Huwag mong sayangin buhay mo diyan." },
+                    { text: "May iba nayan. Huwag mong sayangin buhay mo diyan.", answer: "Kapag may iba na. Move on hanap tayo marami. Para kapag si ex bumalik sya na tanga hanggang dulo." }
+                ]
+            },
+            {
+                question: "Gusto ayusin kahit may iba na.",
+                choices: [
+                    { text: "Ayusin pero nakipag-away kay third party.", answer: "Wag ayusin hanap agad iba." },
+                    { text: "Wag ayusin hanap agad iba.", answer: "Kung wala kang mapapala sa may sabit. Iwan mo na. Kasi kapag nakipagbreak si third party ng ex mo. Dadami ex mo. Hanap ka iba palit mo nayan. At damihin mo jowas mo para single at safe." }
+                ]
+            },
+            {
+                question: "Nakipagbreak sya kaya sya naghanap ng iba.",
+                choices: [
+                    { text: "Lapitan mo na.", answer: "Hayaan mo nalang." },
+                    { text: "Hayaan mo nalang.", answer: "Sya bumalik ako makikipagbreak." }
+                ]
+            },
+            {
+                question: "Ayaw makipagbreak kahit gusto nya yun.",
+                choices: [
+                    { text: "Gusto nya makipagbalikan kahit ayaw nya.", answer: "Gawin mo syang tanga habambuhay." },
+                    { text: "Gawin mo syang tanga habambuhay.", answer: "Tanggapin nya break. Kapag ayaw nya hanap sya iba. Damihin natin jowas natin." }
+                ]
+            },
+            {
+                question: "Break na nga babalikan mo pa.",
+                choices: [
+                    { text: "Aasa ako na mag-istay pa sya.", answer: "Hindi na aasa yan move on na." },
+                    { text: "Hindi na aasa yan move on na.", answer: "Kapag ayaw iwan. Damihin mo na mga jowas mo. Kasi lahat sila akin." }
+                ]
+            },
+            {
+                question: "Napagod pero gusto pa niya?",
+                choices: [
+                    { text: "May iba nayan.", answer: "Wag kang mapagod damihin mo na." },
+                    { text: "Wag kang mapagod damihin mo na.", answer: "Pagod si ex damihin mo na mga kabit mo." }
+                ]
+            },
+            {
+                question: "Naghintay sa iba.",
+                choices: [
+                    { text: "Bisto tanga ka na.", answer: "Huli ka na move on." },
+                    { text: "Huli ka na move on.", answer: "Kapag sila na magselos sya. Marami nakong mga jowas kaagad." }
+                ]
+            },
+            {
+                question: "Naghanap ng iba.",
+                choices: [
+                    { text: "Hindi aalis.", answer: "Aalis." },
+                    { text: "Aalis.", answer: "May sabit edi mahal ko sila si ex na may third party wasak na siya." }
+                ]
+            },
+            {
+                question: "Naghabol kahit kayo pa.",
+                choices: [
+                    { text: "Tapos na yun e.", answer: "Ayoko na." },
+                    { text: "Ayoko na.", answer: "Kapag naghabol sya sayo na may third party. Iwan mo nayan maling tao yan." }
+                ]
+            },
+            {
+                question: "Bisto ka na nagmamaang-maanggan ka pa.",
+                choices: [
+                    { text: "Hindi magloloko yan.", answer: "Magloloko yan." },
+                    { text: "Magloloko yan.", answer: "Makipagbreak ka na dyan. Kung may iba na sila. Damihin mo na jowa mo." }
+                ]
+            },
+            {
+                question: "Kinalimutan ka na nga e.",
+                choices: [
+                    { text: "Wag mo kalimutan yan.", answer: "Kalimutan mo na yan." },
+                    { text: "Kalimutan mo na yan.", answer: "Kapag may iba nayan. Kalimutan mo yan bahala sila mag-away. Damihin mo jowas mo." }
+                ]
+            },
+            {
+                question: "Taken na pala e.",
+                choices: [
+                    { text: "Hintayin sila magbreak.", answer: "Hanap ka na ng iba." },
+                    { text: "Hanap ka na ng iba.", answer: "Kapag ayaw nya na marami ka na jowa." }
+                ]
+            },
+            {
+                question: "Wala ng kayo.",
+                choices: [
+                    { text: "Ilang beses na break.", answer: "Dadamihin ex nya." },
+                    { text: "Dadamihin ex nya.", answer: "Hindi mahal puso. Marami kabit utak." }
+                ]
+            },
+            {
+                question: "Paulit-ulit nalang ganito.",
+                choices: [
+                    { text: "Ayaw damihin jowas.", answer: "Damihin mo na jowas mo." },
+                    { text: "Damihin mo na jowas mo.", answer: "Para sya tanga. Sya nakipagbreak ayaw ko na. Marami nakong jowas. Itapon si ex kung ayaw nya sa 1 is to 1." }
+                ]
+            },
+            {
+                question: "Gusto pero ayaw niya.",
+                choices: [
+                    { text: "Gusto si tanga.", answer: "Ayawan na." },
+                    { text: "Ayawan na.", answer: "Wag mo na ipagsiksikan sarili mo kay ex. Mahal ka iba. Marami yun ang tama." }
+                ]
+            },
+            {
+                question: "Sayang sila na e.",
+                choices: [
+                    { text: "Huwag maghanap kasi si ex pa rin.", answer: "Hanap ng iba." },
+                    { text: "Hanap ng iba.", answer: "Kung naging kayo in first place. Hanapin mo sarili mo sa iba para di ka talo." }
+                ]
+            },
+            {
+                question: "May gusto si third party sa ex mo.",
+                choices: [
+                    { text: "Huwag nakawan si ex.", answer: "Agawan nya ex ko kung gusto nya." },
+                    { text: "Agawan nya ex ko kung gusto nya.", answer: "Kapag desisyon ni ex sumabit sa iba. Magpapasabit narin ako sa kabila para si ex yung tanga hindi ako." }
+                ]
+            },
+            {
+                question: "Hulog na si ex mo kay rebound.",
+                choices: [
+                    { text: "Walang kayo akin yan e.", answer: "Kayo na pala edi goodbye." },
+                    { text: "Kayo na pala edi goodbye.", answer: "Kapag sya hulog sa iba. Hulog ako sa iba at si ex tapos na." }
+                ]
+            }
+        ];
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('questions-container');
+            let currentVoice = null;
+            let maleVoice = null;
+            let femaleVoice = null;
+            
+            // Load voices
+            function loadVoices() {
+                const voices = speechSynthesis.getVoices();
+                maleVoice = voices.find(voice => voice.name.includes('male') || voice.lang.includes('en-US')) || voices[0];
+                femaleVoice = voices.find(voice => voice.name.includes('female') || voice.lang.includes('en-US')) || voices[1];
+                currentVoice = maleVoice;
+            }
+            
+            // Load voices when available
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            // Create question elements
+            questions.forEach((q, index) => {
+                const row = document.createElement('tr');
+                row.className = 'question-row';
+                
+                const cell = document.createElement('td');
+                cell.className = 'question-cell';
+                
+                const redFlag = document.createElement('span');
+                redFlag.className = 'red-flag';
+                redFlag.textContent = 'red flag';
+                redFlag.dataset.text = 'Red flag';
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = q.question;
+                questionText.dataset.text = q.question;
+                
+                const choicesContainer = document.createElement('div');
+                choicesContainer.className = 'choices';
+                
+                q.choices.forEach((choice, choiceIndex) => {
+                    const choiceDiv = document.createElement('div');
+                    choiceDiv.className = `choice choice-${choiceIndex === 0 ? 'a' : 'b'}`;
+                    choiceDiv.textContent = choice.text;
+                    choiceDiv.dataset.text = choice.text;
+                    
+                    const answerDiv = document.createElement('div');
+                    answerDiv.className = 'answer';
+                    answerDiv.textContent = choice.answer;
+                    answerDiv.dataset.text = choice.answer;
+                    
+                    choiceDiv.appendChild(answerDiv);
+                    choicesContainer.appendChild(choiceDiv);
+                });
+                
+                cell.appendChild(redFlag);
+                cell.appendChild(questionText);
+                cell.appendChild(choicesContainer);
+                row.appendChild(cell);
+                container.appendChild(row);
+            });
+            
+            // Text to speech function
+            function speakText(text, voice) {
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel();
+                }
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.9;
+                utterance.pitch = voice === femaleVoice ? 1.2 : 0.9;
+                utterance.voice = voice;
+                
+                speechSynthesis.speak(utterance);
+            }
+            
+            // Add click event listeners to all text elements
+            document.querySelectorAll('.red-flag, .question-text, .choice').forEach(element => {
+                element.addEventListener('click', function() {
+                    const text = this.dataset.text;
+                    speakText(text, currentVoice);
+                    
+                    // Toggle answer visibility for choices
+                    if (this.classList.contains('choice')) {
+                        const answer = this.querySelector('.answer');
+                        if (answer) {
+                            answer.classList.toggle('show');
+                        }
+                    }
+                });
+            });
+            
+            // Voice selection buttons
+            document.getElementById('male-voice-btn').addEventListener('click', function() {
+                currentVoice = maleVoice;
+                speakText("Lalaking boses ang napili.", currentVoice);
+            });
+            
+            document.getElementById('female-voice-btn').addEventListener('click', function() {
+                currentVoice = femaleVoice;
+                speakText("Babaeng boses ang napili.", currentVoice);
+            });
+            
+            // Toggle answers button
+            document.getElementById('toggle-answers-btn').addEventListener('click', function() {
+                document.querySelectorAll('.answer').forEach(answer => {
+                    answer.classList.toggle('show');
+                });
+            });
+            
+            // Initial voice loading
+            loadVoices();
+        });
+    </script>
+</body>
+</html>
